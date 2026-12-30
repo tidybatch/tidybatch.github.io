@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Couriers: a co-op horror game about delivering parcels at night</title>
+<meta name="description" content="One friend watches the cameras. The rest of you knock on doors. A co-op comedy horror game for 1 to 4 players, in development. Playtests are organised on Discord.">
+<meta property="og:title" content="Midnight Couriers">
+<meta property="og:description" content="One friend watches the cameras. The rest of you knock on doors. Playtests on Discord.">
+<meta property="og:type" content="website">
+<!-- og:url and og:image need the full address: set by publish.sh -->
+<meta property="og:url" content="https://tidybatch.github.io/midnight/">
+<meta property="og:image" content="https://tidybatch.github.io/midnight/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1708">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* An apartment door from the game with a missed-delivery slip on it.
+   Colours: the slip and the ink are the Doorman's cap (yellow band, navy);
+   the rest comes from the corridor. */
+@font-face{font-family:Stencil;src:url(fonts/stencil.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/hand.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--slip:#f3cf55;--ink:#1c2340;--door:#a43c19;--wall:#8f7a2c;--dark:#2b1708;--light:#f6ead0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dark);color:var(--light);font:500 1.0625rem/1.5 Barlow,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+
+.door{min-height:100svh;padding:clamp(6.2rem,15svh,9.5rem) 1rem 2.5rem;display:grid;justify-items:center;align-items:start;
+  background:var(--dark) url(door-tall.webp) center top/cover no-repeat;image-rendering:pixelated}
+@media (min-aspect-ratio:1/1){.door{background-image:url(door-wide.webp);background-size:max(175%,1900px) auto;background-position:49% 0}}
+
+.slip{position:relative;width:min(100%,25.5rem);padding:1.5rem 1.4rem 1.35rem;background:var(--slip);color:var(--ink);
+  transform:rotate(-1.4deg);box-shadow:0 .9rem 1.6rem rgba(20,6,0,.55);
+  border-bottom:.5rem solid;border-image:repeating-linear-gradient(90deg,var(--slip) 0 .5rem,transparent .5rem .8rem) 8}
+.slip::before{content:"";position:absolute;top:-.8rem;left:50%;width:6.2rem;height:1.6rem;transform:translateX(-50%) rotate(2deg);
+  background:rgba(246,234,208,.62)}
+.logo{display:block;width:11.5rem;height:auto;margin:0 0 .9rem}
+h1{margin:0 0 .55rem;text-wrap:balance;font:800 clamp(2.5rem,11.5vw,3.35rem)/.92 Stencil,Impact,sans-serif;letter-spacing:.005em}
+.slip p{margin:0 0 1rem}
+dl{margin:0 0 1.2rem;display:grid;grid-template-columns:auto 1fr;column-gap:.8rem}
+dt,dd{margin:0;padding:.28rem 0 .1rem;border-bottom:1.5px solid rgba(28,35,64,.35)}
+dt{font-size:.94rem;align-self:stretch}
+dd{font:700 1.42rem/1.12 Hand,cursive;color:#23389a}
+.go{display:block;padding:.85rem 1rem .9rem;background:var(--ink);color:var(--slip);text-align:center;text-decoration:none;
+  font:800 1.72rem/1.05 Stencil,Impact,sans-serif;letter-spacing:.015em}
+.go:hover{background:#2c3768}
+.go:active{transform:translateY(2px)}
+.slip .after{margin:.65rem 0 0;font-size:.97rem}
+
+.tape{padding:3.5rem 1rem 3rem;display:grid;gap:2rem;justify-items:center}
+.tape h2,.more h2{margin:0 0 .5rem;font:800 clamp(2rem,8vw,2.7rem)/.98 Stencil,Impact,sans-serif}
+.tape p{margin:0;max-width:30rem}
+video{display:block;width:min(100%,20.5rem);aspect-ratio:9/16;background:#000;border:.55rem solid #15100b}
+@media (min-width:52rem){.tape{grid-template-columns:minmax(0,24rem) 20.5rem;justify-content:center;align-items:center;gap:4rem;padding-block:5rem}}
+
+.more{padding:0 1rem 3.5rem}
+.more>div{max-width:48.5rem;margin:auto;padding-top:2rem;border-top:2px solid rgba(246,234,208,.22);display:grid;gap:2rem}
+@media (min-width:52rem){.more>div{grid-template-columns:1fr 1fr}}
+.more ul{margin:0;padding:0;list-style:none}
+.more li a{display:inline-block;padding:.45rem 0;font-size:1.15rem}
+.more p{margin:0 0 .6rem}
+small{display:block;font-size:.94rem;opacity:.82}
+</style>
+</head>
+<body>
+<main>
+<section class="door">
+  <div class="slip">
+    <img class="logo" src="logo.webp" width="760" height="273" alt="Midnight Couriers">
+    <h1>Sorry we missed you</h1>
+    <p>Nobody answered, so here is the short version. It is a co-op horror game about delivering parcels at night. One friend watches the cameras, the rest of you knock on doors.</p>
+    <dl>
+      <dt>Couriers</dt><dd>1 to 4, online</dd>
+      <dt>Runs on</dt><dd>Windows and Linux</dd>
+      <dt>Status</dt><dd>still building it</dd>
+    </dl>
+    <!-- When the Steam page is public: point this button to it ("Wishlist on Steam") and move Discord to the line below. -->
+    <a class="go" href="https://discord.gg/vVhZXNnjJq">Join the Discord</a>
+    <p class="after">That is where playtests are organised. Free, and you can bring your friends. Steam page coming later.</p>
+  </div>
+</section>
+
+<section class="tape">
+  <div>
+    <h2>Only deliver if the camera sees them too</h2>
+    <p>Some of the people who open the door are not there. Your eyes will not tell you. The corridor camera will, if whoever is on cameras is paying attention.</p>
+  </div>
+  <video src="clip.mp4" poster="clip.jpg" controls playsinline preload="none" aria-label="Gameplay: three deliveries seen by the courier and by the corridor camera"></video>
+</section>
+
+<section class="more">
+  <div>
+    <div>
+      <h2>More from the night shift</h2>
+      <ul>
+        <li><a href="https://www.tiktok.com/@midnight.couriers">TikTok</a></li>
+        <li><a href="https://www.instagram.com/couriersmidnight/">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@MidnightCouriers_game">YouTube</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>You make videos?</h2>
+      <p>You can film the game, stream it and earn from it. No need to ask. For an early build, write to <a href="mailto:couriersmidnight@gmail.com">couriersmidnight@gmail.com</a>.</p>
+      <small>A game by TidyBatch, made in Portugal. This page has no cookies and no tracking.</small>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
